@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}EXOVENT DESIGN | Make Your Brand Impossible to Miss{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow"><span></span> EXHIBITION STALL DESIGN & FABRICATION</div>
+      <h1>Make your brand<br><em>impossible to miss.</em></h1>
+      <p class="hero-lead">Custom exhibition spaces designed to attract attention, tell your brand story and make every visitor interaction count.</p>
+      <div class="hero-actions"><a class="btn btn-gold" href="{% url 'contact' %}">Discuss your project <span>↗</span></a><a class="text-link" href="{% url 'portfolio' %}">Explore our work <span>→</span></a></div>
+      <div class="hero-proof"><span>01 / CONCEPT</span><span>02 / 3D VISUALIZATION</span><span>03 / BUILD & INSTALL</span></div>
+    </div>
+    <div class="hero-visual">
+    <img src="{% static 'images/hero-stall.webp' %}" alt="EXOVENT exhibition stall designing">
+
+  <div class="image-caption">
+    <b>Spaces that speak.</b>
+    <span>Designed around your brand.</span>
+  </div>
+
+  <div class="vertical-mark">EXOVENT / DESIGN</div>
+</div>
+  </div>
+  <div class="hero-bottom container"><span>INDIA · EXHIBITION EXPERIENCES</span><span>DESIGNING SPACES. CREATING IMPACT.</span></div>
+</section>
+
+<section class="intro-section section-pad">
+  <div class="container intro-grid">
+    <div><div class="eyebrow dark">WHO WE ARE</div><h2>Your space is more<br>than a stall. <em>It’s your story.</em></h2></div>
+    <div class="intro-text"><p>EXOVENT DESIGN is focused on exhibition stall design and custom fabrication. From the first creative concept and 3D visualization to fabrication and on-site installation, we bring your ideas to life with visual appeal, functionality and quality craftsmanship.</p><a class="under-link" href="{% url 'about' %}">Discover EXOVENT <span>↗</span></a></div>
+  </div>
+</section>
+
+<section class="services-preview section-pad">
+  <div class="container">
+    <div class="section-heading"><div><div class="eyebrow">WHAT WE DO</div><h2>One partner. <em>Every detail.</em></h2></div><a class="under-link" href="{% url 'services' %}">View all services ↗</a></div>
+    <div class="service-cards">
+      <article class="service-card"><span>01</span><div class="service-icon">✳</div><h3>Concept & Creative Planning</h3><p>Distinctive concepts shaped around your brand, audience and event goals.</p></article>
+      <article class="service-card"><span>02</span><div class="service-icon">▧</div><h3>Custom Stall Design</h3><p>Layouts, structures and brand elements tailored to your space and visitor flow.</p></article>
+      <article class="service-card"><span>03</span><div class="service-icon">◇</div><h3>3D Visualization</h3><p>High-quality 3D visuals to preview your proposed stall before execution.</p></article>
+      <article class="service-card"><span>04</span><div class="service-icon">⌂</div><h3>Fabrication & Installation</h3><p>Coordinated production, on-site setup and detail-focused supervision.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio-feature section-pad">
+  <div class="container">
+    <div class="section-heading light-heading"><div><div class="eyebrow">SELECTED WORK</div><h2>Built to be seen.<br><em>Made to be remembered.</em></h2></div><a class="under-link light-link" href="{% url 'portfolio' %}">Explore portfolio ↗</a></div>
+    <div class="feature-grid">
+      <a class="feature-logo-card" href="{% url 'portfolio' %}#project-gaurav-rubber-udyog" aria-label="Open Gaurav Rubber Udyog stall gallery" title="View Gaurav Rubber Udyog stall gallery">
+        <span class="feature-logo-frame"><img src="{% static 'images/gaurav-rubber-emblem.jpg' %}" alt="Gaurav Rubber Udyog logo"></span>
+      </a>
+      <a href="{% url 'portfolio' %}#project-rajdhani"><img src="{% static 'images/portfolio-3.jpg' %}" alt="Rajdhani exhibition stall"><span>Rajdhani · View project ↗</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="process-section section-pad">
+  <div class="container process-grid">
+    <div><div class="eyebrow dark">HOW WE WORK</div><h2>A clear process.<br><em>A confident outcome.</em></h2><p class="muted">A practical workflow keeps design intent, timelines and execution connected.</p></div>
+    <div class="process-list">
+      <div><b>01</b><span><strong>Discover</strong><small>Understand your brand, brief, space, event and budget.</small></span></div>
+      <div><b>02</b><span><strong>Design</strong><small>Develop the concept, layout and 3D visual direction.</small></span></div>
+      <div><b>03</b><span><strong>Plan</strong><small>Coordinate scope, materials, schedule and production.</small></span></div>
+      <div><b>04</b><span><strong>Build & Install</strong><small>Fabricate, execute on-site and supervise the final presentation.</small></span></div>
+    </div>
+  </div>
+</section>
+<section class="cta-band"><div class="container cta-inner"><div><div class="eyebrow">HAVE AN EXHIBITION COMING UP?</div><h2>Let’s build a stall<br>that brings your brand to life.</h2></div><a class="btn btn-dark" href="{% url 'contact' %}">Start a conversation ↗</a></div></section>
+{% endblock %}
