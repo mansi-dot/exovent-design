@@ -1,0 +1,4 @@
+Place additional approved completed-stall or 3D-design photos in this folder.
+Use descriptive names such as project-client-event.jpg.
+Then add the image to mainapp/templates/mainapp/portfolio.html.
+Do not add office photos unless you want them published.

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Our Work | EXOVENT DESIGN{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <div class="eyebrow">SELECTED WORK</div>
+    <h1>Real spaces.<br><em>Real brand presence.</em></h1>
+    <p>Choose a company name to explore its exhibition stall photographs.</p>
+  </div>
+</section>
+
+<section class="section-pad portfolio-projects-section">
+  <div class="container project-list">
+    {% for project in projects %}
+      <section class="project-block" id="project-{{ project.slug }}">
+        <div class="project-heading">
+          <div class="project-title-wrap">
+            <div class="eyebrow dark">PROJECT {{ forloop.counter|stringformat:"02d" }}</div>
+            {% with first_photo=project.photos.all|first %}
+              {% if first_photo %}
+                <button class="project-name-trigger" type="button"
+                        data-gallery="project-{{ project.id }}"
+                        data-src="{{ first_photo.image.url }}"
+                        data-caption="{{ first_photo.caption|default:project.title|escape }}"
+                        aria-label="Open {{ project.title }} photo gallery">
+                  {{ project.title }} <span aria-hidden="true">↗</span>
+                </button>
+              {% elif project.cover_image %}
+                <button class="project-name-trigger" type="button"
+                        data-gallery="project-{{ project.id }}"
+                        data-src="{{ project.cover_image.url }}"
+                        data-caption="{{ project.title|escape }}">
+                  {{ project.title }} <span aria-hidden="true">↗</span>
+                </button>
+              {% else %}
+                <h2 class="project-name-static">{{ project.title }}</h2>
+              {% endif %}
+            {% endwith %}
+          </div>
+          <span class="photo-count">{{ project.photos.count }} PHOTO{{ project.photos.count|pluralize }}</span>
+        </div>
+
+        {# Gallery photos are intentionally hidden until the company name is clicked. #}
+        <div class="project-gallery-data" aria-hidden="true">
+          {% for photo in project.photos.all %}
+            {% if not forloop.first %}
+              <button type="button" class="gallery-card"
+                      data-gallery="project-{{ project.id }}"
+                      data-src="{{ photo.image.url }}"
+                      data-caption="{{ photo.caption|default:project.title|escape }}"
+                      tabindex="-1"></button>
+            {% endif %}
+          {% empty %}
+            {% if project.cover_image %}
+              <button type="button" class="gallery-card"
+                      data-gallery="project-{{ project.id }}"
+                      data-src="{{ project.cover_image.url }}"
+                      data-caption="{{ project.title|escape }}"
+                      tabindex="-1"></button>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </section>
+    {% empty %}
+      <p>Project photographs will be added here soon.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="lightbox" id="galleryLightbox" aria-hidden="true">
+  <button class="lightbox-close" type="button" aria-label="Close gallery">&times;</button>
+  <button class="lightbox-arrow lightbox-prev" type="button" aria-label="Previous photo">&#10094;</button>
+  <figure><img id="lightboxImage" src="" alt=""><figcaption id="lightboxCaption"></figcaption></figure>
+  <button class="lightbox-arrow lightbox-next" type="button" aria-label="Next photo">&#10095;</button>
+  <div class="lightbox-count" id="lightboxCount"></div>
+</div>
+{% endblock %}
