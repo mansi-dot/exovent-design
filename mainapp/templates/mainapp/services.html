@@ -1,14 +1,315 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}Exhibition Stall Design Services | EXOVENT DESIGN{% endblock %}
+
 {% block content %}
-<section class="page-hero"><div class="container"><div class="eyebrow">OUR SERVICES</div><h1>Everything your stall<br><em>needs to stand out.</em></h1><p>A coordinated service journey—from the first sketch to the final on-site finish.</p></div></section>
-<section class="section-pad"><div class="container service-detail-grid">
-  <article><b>01</b><h2>Concept & creative planning</h2><p>Collaborative brainstorming to develop a distinctive stall concept aligned with your brand and event goals.</p></article>
-  <article><b>02</b><h2>Custom stall design</h2><p>Layouts, structures and brand elements tailored to your space, specifications and visitor flow.</p></article>
-  <article><b>03</b><h2>3D rendering</h2><p>High-quality 3D visuals that help you preview the proposed stall before execution.</p></article>
-  <article><b>04</b><h2>Fabrication</h2><p>Stall production using selected materials and skilled craftsmanship, with attention to precision and durability.</p></article>
-  <article><b>05</b><h2>On-site installation</h2><p>Professional setup at the venue, planned for a smooth and timely handover.</p></article>
-  <article><b>06</b><h2>Event support</h2><p>Exhibition set-up, dismantling and detail-focused supervision.</p></article>
-</div></section>
-<section class="cta-band"><div class="container cta-inner"><div><div class="eyebrow">LET’S TALK ABOUT YOUR BRIEF</div><h2>Have a space in mind?</h2></div><a class="btn btn-dark" href="{% url 'contact' %}">Request a quote ↗</a></div></section>
+
+<!-- ================= SERVICES HERO ================= -->
+<section class="services-hero">
+
+    <div class="services-hero-content">
+        <span class="eyebrow">OUR SERVICES</span>
+
+        <h1>
+            Comprehensive<br>
+            Stall Solutions<br>
+            <span>for Every Event.</span>
+        </h1>
+
+        <p>
+            From concept to on-site execution, we deliver end-to-end
+            exhibition stall design and fabrication services that
+            bring your brand to life.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{% url 'contact' %}" class="btn-gold">
+                Request a Quote ↗
+            </a>
+
+            <a href="{% url 'portfolio' %}" class="btn-outline">
+                Our Work ↗
+            </a>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- ================= HIGHLIGHTS BAR ================= -->
+<section class="services-highlights">
+
+    <div class="highlight-item">
+        <span class="highlight-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 3L2.5 9 12 15 21.5 9 12 3Z"/>
+                <path d="M2.5 13L12 19 21.5 13"/>
+                <path d="M2.5 17L12 23 21.5 17"/>
+            </svg>
+        </span>
+        <h3>End-to-End Solution</h3>
+    </div>
+
+    <div class="highlight-item">
+        <span class="highlight-icon">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="5"/>
+                <path d="M9 13L7 22 12 19 17 22 15 13"/>
+                <path d="M10 8L11.5 9.5 14.5 6.5"/>
+            </svg>
+        </span>
+        <h3>Quality Craftsmanship</h3>
+    </div>
+
+    <div class="highlight-item">
+        <span class="highlight-icon">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="7" r="3"/>
+                <circle cx="5" cy="9" r="2.3"/>
+                <circle cx="19" cy="9" r="2.3"/>
+                <path d="M6 20V18C6 14 9 12 12 12S18 14 18 18V20Z"/>
+                <path d="M2 19V17C2 15 3 13.5 5 13"/>
+                <path d="M22 19V17C22 15 21 13.5 19 13"/>
+            </svg>
+        </span>
+        <h3>Experienced Team</h3>
+    </div>
+
+    <div class="highlight-item">
+        <span class="highlight-icon">
+            <svg viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="16" rx="2"/>
+                <path d="M7 2V8M17 2V8M3 10H21"/>
+                <path d="M8 14L11 17 16 12"/>
+            </svg>
+        </span>
+        <h3>On-time Execution</h3>
+    </div>
+
+</section>
+
+
+<!-- ================= SERVICES INTRO ================= -->
+<section class="services-intro">
+
+    <div class="container services-intro-inner">
+
+        <div>
+            <div class="eyebrow dark">WHAT WE OFFER</div>
+
+            <h2>
+                Our <em>Services</em>
+            </h2>
+        </div>
+
+        <p>
+            We combine creativity, technical expertise and quality
+            execution to transform your ideas into memorable
+            exhibition experiences.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SERVICE CARDS ================= -->
+<section class="services-list">
+
+    <div class="container">
+
+        <div class="services-grid">
+
+            <article class="service-card">
+                <span class="service-number">01</span>
+                <div class="service-icon">♙</div>
+
+                <div class="service-card-content">
+                    <h3>Concept & Creative Planning</h3>
+                    <p>
+                        Collaborative ideation to develop unique,
+                        brand-aligned stall concepts and layouts.
+                    </p>
+                </div>
+
+                <span class="service-arrow">↗</span>
+            </article>
+
+
+            <article class="service-card">
+                <span class="service-number">02</span>
+                <div class="service-icon">▱</div>
+
+                <div class="service-card-content">
+                    <h3>Custom Stall Design</h3>
+                    <p>
+                        Tailor-made designs with the right blend
+                        of creativity, functionality and brand identity.
+                    </p>
+                </div>
+
+                <span class="service-arrow">↗</span>
+            </article>
+
+
+            <article class="service-card">
+                <span class="service-number">03</span>
+                <div class="service-icon">◇</div>
+
+                <div class="service-card-content">
+                    <h3>3D Rendering & Visualization</h3>
+                    <p>
+                        High-quality 3D visuals to help you preview
+                        and finalize your stall before execution.
+                    </p>
+                </div>
+
+                <span class="service-arrow">↗</span>
+            </article>
+
+
+            <article class="service-card">
+                <span class="service-number">04</span>
+                <div class="service-icon">⚙</div>
+
+                <div class="service-card-content">
+                    <h3>Fabrication</h3>
+                    <p>
+                        Stall production using premium materials
+                        and skilled craftsmanship for lasting impact.
+                    </p>
+                </div>
+
+                <span class="service-arrow">↗</span>
+            </article>
+
+
+            <article class="service-card">
+                <span class="service-number">05</span>
+                <div class="service-icon">⚒</div>
+
+                <div class="service-card-content">
+                    <h3>On-site Installation</h3>
+                    <p>
+                        Professional setup at the venue with
+                        complete coordination and timely handover.
+                    </p>
+                </div>
+
+                <span class="service-arrow">↗</span>
+            </article>
+
+
+            <article class="service-card">
+                <span class="service-number">06</span>
+                <div class="service-icon">♧</div>
+
+                <div class="service-card-content">
+                    <h3>Event Support</h3>
+                    <p>
+                        End-to-end event assistance including
+                        setup, dismantling and on-site supervision.
+                    </p>
+                </div>
+
+                <span class="service-arrow">↗</span>
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PROCESS SECTION ================= -->
+<section class="services-process">
+
+    <div class="container process-inner">
+
+        <div class="process-heading">
+            <div class="eyebrow">OUR PROCESS</div>
+
+            <h2>
+                A Simple &<br>
+                <em>Structured Approach</em>
+            </h2>
+        </div>
+      
+<div class="process-steps">
+
+    <a href="#service-01" class="process-step">
+        <div class="process-icon">▤</div>
+        <h4>Understand</h4>
+        <p>Your Requirement</p>
+    </a>
+
+    <span class="process-arrow">→</span>
+
+    <a href="#service-02" class="process-step">
+        <div class="process-icon">✎</div>
+        <h4>Design &</h4>
+        <p>Plan</p>
+    </a>
+
+    <span class="process-arrow">→</span>
+
+    <a href="#service-04" class="process-step">
+        <div class="process-icon">◇</div>
+        <h4>Fabricate</h4>
+        <p>& Build</p>
+    </a>
+
+    <span class="process-arrow">→</span>
+
+    <a href="#service-05" class="process-step">
+        <div class="process-icon">⚙</div>
+        <h4>Install</h4>
+        <p>On-site</p>
+    </a>
+
+    <span class="process-arrow">→</span>
+
+    <a href="#service-06" class="process-step">
+        <div class="process-icon">✓</div>
+        <h4>Event</h4>
+        <p>Support</p>
+    </a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= FINAL CTA ================= -->
+
+<section class="services-cta">
+
+    <div class="container services-cta-inner">
+
+        <div class="services-cta-content">
+
+            <div class="eyebrow dark">
+                LET'S BUILD YOUR NEXT EXHIBITION PRESENCE
+            </div>
+
+            <h2>
+                Have a space in mind?
+            </h2>
+
+            <a href="{% url 'contact' %}" class="btn-dark">
+                Request a Quote ↗
+            </a>
+
+        </div>
+  <div class="services-cta-image">
+    <img src="{% static 'images/stall-wireframe.png' %}"
+         alt="Exhibition Stall Design Wireframe">
+</div>
+    </div>
+
+</section>
+
 {% endblock %}

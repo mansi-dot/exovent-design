@@ -1,78 +1,292 @@
+
 {% extends "base.html" %}
 {% load static %}
+
 {% block title %}Our Work | EXOVENT DESIGN{% endblock %}
+
 {% block content %}
-<section class="page-hero">
-  <div class="container">
-    <div class="eyebrow">SELECTED WORK</div>
-    <h1>Real spaces.<br><em>Real brand presence.</em></h1>
-    <p>Choose a company name to explore its exhibition stall photographs.</p>
-  </div>
-</section>
 
-<section class="section-pad portfolio-projects-section">
-  <div class="container project-list">
-    {% for project in projects %}
-      <section class="project-block" id="project-{{ project.slug }}">
-        <div class="project-heading">
-          <div class="project-title-wrap">
-            <div class="eyebrow dark">PROJECT {{ forloop.counter|stringformat:"02d" }}</div>
-            {% with first_photo=project.photos.all|first %}
-              {% if first_photo %}
-                <button class="project-name-trigger" type="button"
-                        data-gallery="project-{{ project.id }}"
-                        data-src="{{ first_photo.image.url }}"
-                        data-caption="{{ first_photo.caption|default:project.title|escape }}"
-                        aria-label="Open {{ project.title }} photo gallery">
-                  {{ project.title }} <span aria-hidden="true">↗</span>
-                </button>
-              {% elif project.cover_image %}
-                <button class="project-name-trigger" type="button"
-                        data-gallery="project-{{ project.id }}"
-                        data-src="{{ project.cover_image.url }}"
-                        data-caption="{{ project.title|escape }}">
-                  {{ project.title }} <span aria-hidden="true">↗</span>
-                </button>
-              {% else %}
-                <h2 class="project-name-static">{{ project.title }}</h2>
-              {% endif %}
-            {% endwith %}
-          </div>
-          <span class="photo-count">{{ project.photos.count }} PHOTO{{ project.photos.count|pluralize }}</span>
+
+<!-- PORTFOLIO HERO -->
+
+<section class="portfolio-hero">
+
+    <div class="container portfolio-hero-inner">
+
+        <div class="portfolio-hero-content">
+
+            <span class="portfolio-eyebrow">OUR WORK</span>
+
+            <h1>
+                Real Spaces.<br>
+                <em>Real Brand Presence.</em>
+            </h1>
+
+            <p>
+                A glimpse into our exhibition stall projects,
+                where design, innovation and brand identity
+                come together.
+            </p>
+
+            <a href="#our-projects" class="portfolio-hero-btn">
+                Explore Projects ↓
+            </a>
+
         </div>
 
-        {# Gallery photos are intentionally hidden until the company name is clicked. #}
-        <div class="project-gallery-data" aria-hidden="true">
-          {% for photo in project.photos.all %}
-            {% if not forloop.first %}
-              <button type="button" class="gallery-card"
-                      data-gallery="project-{{ project.id }}"
-                      data-src="{{ photo.image.url }}"
-                      data-caption="{{ photo.caption|default:project.title|escape }}"
-                      tabindex="-1"></button>
-            {% endif %}
-          {% empty %}
-            {% if project.cover_image %}
-              <button type="button" class="gallery-card"
-                      data-gallery="project-{{ project.id }}"
-                      data-src="{{ project.cover_image.url }}"
-                      data-caption="{{ project.title|escape }}"
-                      tabindex="-1"></button>
-            {% endif %}
-          {% endfor %}
-        </div>
-      </section>
-    {% empty %}
-      <p>Project photographs will be added here soon.</p>
-    {% endfor %}
-  </div>
+    </div>
+
 </section>
+
+<!-- ================= PROJECT HIGHLIGHTS ================= -->
+
+<section class="portfolio-highlights">
+    <div class="container portfolio-highlights-grid">
+
+        <div class="portfolio-highlight">
+            <span>⌂</span>
+            <div>
+                <h3>30+</h3>
+                <p>Projects Delivered</p>
+            </div>
+        </div>
+
+        <div class="portfolio-highlight">
+            <span>♧</span>
+            <div>
+                <h3>20+</h3>
+                <p>Happy Clients</p>
+            </div>
+        </div>
+
+        <div class="portfolio-highlight">
+            <span>◎</span>
+            <div>
+                <h3>Pan India</h3>
+                <p>Execution</p>
+            </div>
+        </div>
+
+        <div class="portfolio-highlight">
+            <span>◇</span>
+            <div>
+                <h3>End-to-End</h3>
+                <p>Stall Solutions</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= OUR PROJECTS ================= -->
+
+<section class="portfolio-projects-section" id="our-projects">
+
+    <div class="container">
+
+        <div class="portfolio-section-heading">
+            <span class="portfolio-eyebrow dark">OUR PROJECTS</span>
+
+            <h2>Explore Our <em>Work</em></h2>
+
+            <p>
+                Browse through our exhibition stall designs and fabrications.
+            </p>
+        </div>
+
+
+        <div class="portfolio-project-grid">
+
+            {% for project in projects %}
+
+                <article class="portfolio-project-card"
+                         id="project-{{ project.slug }}">
+
+                    {% with first_photo=project.photos.all|first %}
+
+                    <button type="button"
+                            class="portfolio-project-trigger"
+                            data-gallery="project-{{ project.id }}"
+
+                            {% if first_photo %}
+                                data-src="{{ first_photo.image.url }}"
+                                data-caption="{{ first_photo.caption|default:project.title|escape }}"
+                            {% elif project.cover_image %}
+                                data-src="{{ project.cover_image.url }}"
+                                data-caption="{{ project.title|escape }}"
+                            {% endif %}
+
+                            aria-label="View {{ project.title }} gallery">
+
+                        <div class="portfolio-project-image">
+
+                            {% if first_photo %}
+                                <img src="{{ first_photo.image.url }}"
+                                     alt="{{ project.title }} exhibition stall"
+                                     loading="lazy">
+
+                            {% elif project.cover_image %}
+                                <img src="{{ project.cover_image.url }}"
+                                     alt="{{ project.title }} exhibition stall"
+                                     loading="lazy">
+
+                            {% else %}
+                                <div class="portfolio-image-placeholder">
+                                    <span>EXOVENT DESIGN</span>
+                                </div>
+                            {% endif %}
+
+                            <span class="portfolio-image-overlay">
+                                View Project ↗
+                            </span>
+
+                        </div>
+
+                        <div class="portfolio-project-info">
+
+                            <div>
+                                <span class="portfolio-project-number">
+                                    PROJECT {{ forloop.counter|stringformat:"02d" }}
+                                </span>
+
+                                <h3>
+                                    {{ project.title }}
+                                    <span>↗</span>
+                                </h3>
+
+                                <p>Exhibition Stall Design & Fabrication</p>
+                            </div>
+
+                            <span class="portfolio-photo-count">
+                                {{ project.photos.count }} Photos
+                            </span>
+
+                        </div>
+
+                    </button>
+
+                    {% endwith %}
+
+
+                    <!-- Additional gallery photos -->
+
+                    <div class="project-gallery-data" aria-hidden="true">
+
+                        {% for photo in project.photos.all %}
+
+                            {% if not forloop.first %}
+
+                                <button type="button"
+                                        class="gallery-card"
+                                        data-gallery="project-{{ project.id }}"
+                                        data-src="{{ photo.image.url }}"
+                                        data-caption="{{ photo.caption|default:project.title|escape }}"
+                                        tabindex="-1">
+                                </button>
+
+                            {% endif %}
+
+                        {% empty %}
+
+                            {% if project.cover_image %}
+                                <button type="button"
+                                        class="gallery-card"
+                                        data-gallery="project-{{ project.id }}"
+                                        data-src="{{ project.cover_image.url }}"
+                                        data-caption="{{ project.title|escape }}"
+                                        tabindex="-1">
+                                </button>
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="portfolio-empty">
+                    <h3>Our Projects Are Coming Soon</h3>
+                    <p>Project photographs will be added here shortly.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PROJECT CTA ================= -->
+
+<section class="portfolio-cta">
+
+    <div class="container portfolio-cta-inner">
+
+        <div class="portfolio-cta-content">
+
+            <span class="portfolio-eyebrow dark">
+                HAVE A PROJECT IN MIND?
+            </span>
+
+            <h2>
+                Let's create something
+                <em>remarkable.</em>
+            </h2>
+
+            <p>
+                Let's discuss your exhibition requirements
+                and bring your brand vision to life.
+            </p>
+
+            <a href="{% url 'contact' %}" class="portfolio-cta-btn">
+                Start Your Project ↗
+            </a>
+
+        </div>
+
+        <div class="portfolio-cta-image">
+            <img src="{% static 'images/hero-stall.webp' %}"
+                 alt="Exhibition Stall Design Concept">
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= GALLERY LIGHTBOX ================= -->
 
 <div class="lightbox" id="galleryLightbox" aria-hidden="true">
-  <button class="lightbox-close" type="button" aria-label="Close gallery">&times;</button>
-  <button class="lightbox-arrow lightbox-prev" type="button" aria-label="Previous photo">&#10094;</button>
-  <figure><img id="lightboxImage" src="" alt=""><figcaption id="lightboxCaption"></figcaption></figure>
-  <button class="lightbox-arrow lightbox-next" type="button" aria-label="Next photo">&#10095;</button>
-  <div class="lightbox-count" id="lightboxCount"></div>
+
+    <button class="lightbox-close"
+            type="button"
+            aria-label="Close gallery">
+        &times;
+    </button>
+
+    <button class="lightbox-arrow lightbox-prev"
+            type="button"
+            aria-label="Previous photo">
+        &#10094;
+    </button>
+
+    <figure>
+        <img id="lightboxImage" src="" alt="">
+        <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+
+    <button class="lightbox-arrow lightbox-next"
+            type="button"
+            aria-label="Next photo">
+        &#10095;
+    </button>
+
+    <div class="lightbox-count" id="lightboxCount"></div>
+
 </div>
 {% endblock %}

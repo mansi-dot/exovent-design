@@ -1,60 +1,99 @@
-(() => {
-  const box = document.getElementById('galleryLightbox');
-  if (!box) return;
-  const image = document.getElementById('lightboxImage');
-  const caption = document.getElementById('lightboxCaption');
-  const count = document.getElementById('lightboxCount');
-  let items = [], index = 0;
 
-  const show = () => {
-    if (!items.length) return;
-    const item = items[index];
-    image.src = item.dataset.src;
-    image.alt = item.dataset.caption || 'Exhibition stall photograph';
-    caption.textContent = item.dataset.caption || '';
-    count.textContent = `${index + 1} / ${items.length}`;
-  };
+document.addEventListener("DOMContentLoaded", function () {
 
-  const open = (trigger) => {
-    const galleryId = trigger.dataset.gallery;
-    items = [...document.querySelectorAll(`[data-gallery="${CSS.escape(galleryId)}"]`)]
-      .filter(item => item.dataset.src);
-    if (!items.some(item => item === trigger)) items.unshift(trigger);
-    index = items.indexOf(trigger);
-    if (index < 0) index = 0;
-    show();
-    box.classList.add('is-open');
-    box.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('no-scroll');
-    box.querySelector('.lightbox-close').focus();
-  };
+    const box = document.getElementById("galleryLightbox");
 
-  const close = () => {
-    box.classList.remove('is-open');
-    box.setAttribute('aria-hidden', 'true');
-    image.src = '';
-    document.body.classList.remove('no-scroll');
-  };
+    if (!box) return;
 
-  const move = step => {
-    if (!items.length) return;
-    index = (index + step + items.length) % items.length;
-    show();
-  };
+    const image = document.getElementById("lightboxImage");
+    const caption = document.getElementById("lightboxCaption");
+    const count = document.getElementById("lightboxCount");
 
-  document.addEventListener('click', event => {
-    const trigger = event.target.closest('.project-name-trigger, .gallery-card');
-    if (trigger) open(trigger);
-    if (event.target.closest('.lightbox-close')) close();
-    if (event.target.closest('.lightbox-prev')) move(-1);
-    if (event.target.closest('.lightbox-next')) move(1);
-    if (event.target === box) close();
-  });
+    let items = [];
+    let index = 0;
 
-  document.addEventListener('keydown', event => {
-    if (!box.classList.contains('is-open')) return;
-    if (event.key === 'Escape') close();
-    if (event.key === 'ArrowLeft') move(-1);
-    if (event.key === 'ArrowRight') move(1);
-  });
-})();
+    function showPhoto() {
+        if (!items.length) return;
+
+        const item = items[index];
+
+        image.src = item.dataset.src;
+        image.alt = item.dataset.caption || "Exhibition Stall";
+        caption.textContent = item.dataset.caption || "";
+        count.textContent = (index + 1) + " / " + items.length;
+    }
+
+    function openGallery(trigger) {
+
+        const galleryId = trigger.dataset.gallery;
+
+        items = Array.from(
+            document.querySelectorAll(".portfolio-project-trigger, .gallery-card")
+        ).filter(function (item) {
+            return item.dataset.gallery === galleryId && item.dataset.src;
+        });
+
+        index = items.indexOf(trigger);
+
+        if (index === -1) return;
+
+        showPhoto();
+
+        box.classList.add("is-open");
+        box.setAttribute("aria-hidden", "false");
+        document.body.classList.add("no-scroll");
+    }
+
+    function closeGallery() {
+        box.classList.remove("is-open");
+        box.setAttribute("aria-hidden", "true");
+        image.src = "";
+        document.body.classList.remove("no-scroll");
+    }
+
+    function changePhoto(step) {
+        if (!items.length) return;
+
+        index = (index + step + items.length) % items.length;
+        showPhoto();
+    }
+
+    document.addEventListener("click", function (event) {
+
+        const trigger = event.target.closest(
+            ".portfolio-project-trigger, .gallery-card"
+        );
+
+        if (trigger) {
+            openGallery(trigger);
+            return;
+        }
+
+        if (event.target.closest(".lightbox-close")) {
+            closeGallery();
+        }
+
+        if (event.target.closest(".lightbox-prev")) {
+            changePhoto(-1);
+        }
+
+        if (event.target.closest(".lightbox-next")) {
+            changePhoto(1);
+        }
+
+        if (event.target === box) {
+            closeGallery();
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+
+        if (!box.classList.contains("is-open")) return;
+
+        if (event.key === "Escape") closeGallery();
+        if (event.key === "ArrowLeft") changePhoto(-1);
+        if (event.key === "ArrowRight") changePhoto(1);
+
+    });
+
+});

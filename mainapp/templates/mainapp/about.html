@@ -1,8 +1,311 @@
+
 {% extends "base.html" %}
+{% load static %}
+
 {% block title %}About EXOVENT DESIGN{% endblock %}
+
 {% block content %}
-<section class="page-hero"><div class="container"><div class="eyebrow">ABOUT EXOVENT</div><h1>We turn floor space<br>into <em>brand experiences.</em></h1><p>Thoughtful design. Coordinated execution. Exhibition spaces built around your brand.</p></div></section>
-<section class="section-pad"><div class="container two-col"><div><div class="eyebrow dark">WHO WE ARE</div><h2>Your brand deserves<br>more than a booth.</h2></div><div><p>EXOVENT DESIGN is a design company focused on exhibition stall design and custom fabrication. We believe every space is an opportunity to showcase a brand’s identity, creativity and vision.</p><p>From the first creative concept and 3D visualization to fabrication and on-site installation, our aim is to bring your ideas to life with visual appeal, functionality and quality craftsmanship.</p></div></div></section>
-<section class="values-band"><div class="container value-grid"><div><b>01</b><h3>Brand-first thinking</h3><p>A stall concept shaped around your identity, audience and objectives.</p></div><div><b>02</b><h3>One coordinated journey</h3><p>Design, visualization, fabrication and installation aligned.</p></div><div><b>03</b><h3>Quality in the details</h3><p>Careful attention to finish, functionality and visitor experience.</p></div></div></section>
-<section class="section-pad"><div class="container"><div class="eyebrow dark">OUR APPROACH</div><h2>From first idea to<br><em>final on-site finish.</em></h2><p class="max-copy">We keep communication, planning and execution connected so your exhibition presence feels cohesive from the first conversation to the event floor.</p><a class="btn btn-gold" href="{% url 'contact' %}">Work with us ↗</a></div></section>
+
+<!-- HERO SECTION -->
+<section class="page-hero about-hero">
+    <div class="about-hero-content">
+        <div class="eyebrow">ABOUT EXOVENT DESIGN</div>
+
+        <h1>
+            We create spaces.<br>
+            <em>You create impact.</em>
+        </h1>
+
+        <p>
+            Transforming exhibition spaces into memorable brand
+            experiences through thoughtful design, creative
+            visualization and quality execution.
+        </p>
+
+        <a href="{% url 'contact' %}" class="btn btn-gold">
+            Let's Work Together ↗
+        </a>
+    </div>
+
+    <div class="about-hero-image">
+            
+    </div>
+</section>
+
+
+<!-- WHO WE ARE -->
+<section class="about-intro">
+    <div class="about-intro-text">
+        <div class="eyebrow dark">WHO WE ARE</div>
+
+        <h2>
+            Your brand deserves<br>
+            more than <em>a booth.</em>
+        </h2>
+
+        <p>
+            EXOVENT DESIGN is a creative company specializing in
+            exhibition stall design and custom fabrication.
+            We believe every space is an opportunity to showcase
+            a brand's identity, creativity and vision.
+        </p>
+
+        <p>
+            From the first creative concept and 3D visualization
+            to fabrication and on-site installation, we bring
+            ideas to life with a focus on visual appeal,
+            functionality and quality craftsmanship.
+        </p>
+
+        <a href="{% url 'services' %}" class="text-link">
+            Discover what we can create for you ↗
+        </a>
+    </div>
+
+    <div class="about-intro-image">
+      <img src="{% static 'images/about-stall.jpg' %}"
+     alt="Exhibition stall by EXOVENT DESIGN">
+    </div>
+</section>
+
+
+<!-- WHY CHOOSE US -->
+<section class="about-features">
+    <div class="container">
+        <div class="eyebrow">WHY CHOOSE EXOVENT DESIGN</div>
+
+        <h2>Built around your <em>brand.</em></h2>
+
+        <p class="section-description">
+            Every detail matters when creating a space that represents your business.
+        </p>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+<span class="feature-icon">
+    <svg viewBox="0 0 64 64" fill="none"
+         xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 7L55 19L32 31L9 19L32 7Z"
+              stroke="currentColor" stroke-width="4"
+              stroke-linejoin="round"/>
+        <path d="M9 30L32 43L55 30"
+              stroke="currentColor" stroke-width="4"
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M9 42L32 55L55 42"
+              stroke="currentColor" stroke-width="4"
+              stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+</span>
+                <h3>Brand-first Thinking</h3>
+                <p>Creative concepts shaped around your brand identity, audience and objectives.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">
+    <svg viewBox="0 0 64 64" fill="none"
+         xmlns="http://www.w3.org/2000/svg">
+        <rect x="7" y="7" width="50" height="35"
+              rx="4" stroke="currentColor" stroke-width="4"/>
+        <path d="M25 55H39M32 45V55"
+              stroke="currentColor" stroke-width="4"
+              stroke-linecap="round"/>
+        <path d="M32 17L41 22V32L32 37L23 32V22L32 17Z"
+              stroke="currentColor" stroke-width="3"
+              stroke-linejoin="round"/>
+        <path d="M23 22L32 27L41 22M32 27V37"
+              stroke="currentColor" stroke-width="3"
+              stroke-linejoin="round"/>
+    </svg>
+</span>
+                <h3>Creative Visualization</h3>
+                <p>Thoughtful 3D designs that help you experience your stall before execution.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">
+    <svg viewBox="0 0 48 48" fill="none"
+         stroke="currentColor" stroke-width="2.5"
+         stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="24" cy="24" r="17"/>
+        <path d="M18 31L24 15L30 31L24 27Z"/>
+        <path d="M24 4V8M24 40V44M4 24H8M40 24H44"/>
+    </svg>
+</span>
+                <h3>Quality Fabrication</h3>
+                <p>Careful material selection, finishing and attention to every detail.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">
+    <svg viewBox="0 0 48 48" fill="none"
+         stroke="currentColor" stroke-width="2.8"
+         stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="21" cy="27" r="15"/>
+        <circle cx="21" cy="27" r="9"/>
+        <circle cx="21" cy="27" r="3"/>
+        <path d="M21 27L40 8"/>
+        <path d="M30 8H40V18"/>
+        <path d="M34 8L40 14"/>
+    </svg>
+</span>
+                <h3>Coordinated Execution</h3>
+                <p>Connected planning, fabrication and installation for a smooth experience.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- OUR PROCESS -->
+<section class="about-process">
+    <div class="container">
+
+        <div class="eyebrow dark">OUR APPROACH</div>
+
+        <h2>
+            From first idea to<br>
+            <em>final on-site finish.</em>
+        </h2>
+
+        <p class="section-description">
+            We keep creativity, communication and execution connected
+            to deliver a cohesive exhibition experience.
+        </p>
+
+        <div class="process-grid">
+
+            <div class="process-card">
+                <img src="{% static 'images/process-concept.jpg' %}" alt="Stall concept planning">
+                <span>01</span>
+                <h3>Concept</h3>
+                <p>Understanding your brand and requirements.</p>
+            </div>
+
+            <div class="process-card">
+                <img src="{% static 'images/process-3d.jpg' %}" alt="3D stall visualization">
+                <span>02</span>
+                <h3>3D Design</h3>
+                <p>Visualizing your exhibition space.</p>
+            </div>
+
+            <div class="process-card">
+                <img src="{% static 'images/process-fabrication.jpg' %}" alt="Stall fabrication">
+                <span>03</span>
+                <h3>Fabrication</h3>
+                <p>Turning the approved design into reality.</p>
+            </div>
+
+            <div class="process-card">
+                <img src="{% static 'images/process-installation.jpg' %}" alt="Completed exhibition stall">
+                <span>04</span>
+                <h3>Installation</h3>
+                <p>Bringing your brand to the exhibition floor.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- STATS SECTION -->
+<section class="about-stats">
+    <div class="stat-item">
+        <span class="handshake-icon" style="display: inline-flex; align-items: center;">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" width="32" height="32" fill="currentColor" aria-hidden="true">
+    <path d="M323.4 85.2l-96.8 78.4c-16.1 13-19.2 36.4-7 53.1c12.9 17.8 38 21.3 55.3 7.8l99.3-77.2c7-5.4 17-4.2 22.5 2.8s4.2 17-2.8 22.5l-20.9 16.2L512 316.8V128h-.7l-3.9-2.5L434.8 79c-15.3-9.8-33.2-15-51.4-15c-21.8 0-43 7.5-60 21.2zm22.8 124.4l-51.7 40.2C263 274.4 217.3 268 193.7 235.6c-22.2-30.5-16.6-73.1 12.7-96.8l83.2-67.3c-11.6-4.9-24.1-7.4-36.8-7.4C234 64 215.7 69.6 200 80l-72 48V352h28.2l91.4 83.4c19.6 17.9 49.9 16.5 67.8-3.1c5.5-6.1 9.2-13.2 11.1-20.6l17 15.6c19.5 17.9 49.9 16.6 67.8-2.9c4.5-4.9 7.8-10.6 9.9-16.5c19.4 13 45.8 10.3 62.1-7.5c17.9-19.5 16.6-49.9-2.9-67.8l-134.2-123zM16 128c-8.8 0-16 7.2-16 16V352c0 17.7 14.3 32 32 32H64c17.7 0 32-14.3 32-32V128H16zM48 320a16 16 0 1 1 0 32 16 16 0 1 1 0-32zM544 128V352c0 17.7 14.3 32 32 32h32c17.7 0 32-14.3 32-32V144c0-8.8-7.2-16-16-16H544zm32 208a16 16 0 1 1 32 0 16 16 0 1 1 -32 0z"/>
+  </svg>
+</span>
+        <h3>50+</h3>
+        <p>Projects Delivered</p>
+    </div>
+
+    <div class="stat-item">
+  <span class="group-icon" style="display: inline-flex; align-items: center;">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true">
+    <!-- Left Back Person -->
+    <circle cx="7.5" cy="6.5" r="3" />
+    <path d="M2 15.5c0-2.5 2.2-4.5 5-4.5.7 0 1.4.1 2 .4-.6 1.1-.8 2.4-.5 3.6H2v.5z" />
+    
+    <!-- Right Back Person -->
+    <circle cx="16.5" cy="6.5" r="3" />
+    <path d="M22 15.5c0-2.5-2.2-4.5-5-4.5-.7 0-1.4.1-2 .4.6 1.1.8 2.4.5 3.6H22v.5z" />
+    
+    <!-- Center Front Person -->
+    <circle cx="12" cy="10.5" r="3.2" />
+    <path d="M6.2 20c0-3 2.6-5.2 5.8-5.2s5.8 2.2 5.8 5.2H6.2z" />
+  </svg>
+</span>
+
+        <h3>30+</h3>
+        <p>Happy Clients</p>
+    </div>
+
+    <div class="stat-item">
+        <span class="location-icon" style="display: inline-flex; align-items: center;">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true">
+    <!-- Oval Base with Cutout Gap -->
+    <path d="M16.2 16.3c2.4.5 3.8 1.5 3.8 2.7 0 1.7-3.6 3-8 3s-8-1.3-8-3c0-1.2 1.4-2.2 3.8-2.7l3.6 4.7c.3.4.9.4 1.2 0l3.6-4.7z" />
+    <!-- Map Pin -->
+    <path d="M12 2C7.8 2 4.5 5.3 4.5 9.5c0 4.8 7.5 10.2 7.5 10.2s7.5-5.4 7.5-10.2C19.5 5.3 16.2 2 12 2zm0 10.3c-1.6 0-2.8-1.3-2.8-2.8s1.3-2.8 2.8-2.8 2.8 1.3 2.8 2.8-1.2 2.8-2.8 2.8z" />
+  </svg>
+</span>
+
+        <h3>3+</h3>
+        <p>Cities Covered</p>
+    </div>
+
+    <div class="stat-item">
+        <span class="fast-stopwatch-icon" style="display: inline-flex; align-items: center;">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <!-- Top Crown -->
+    <line x1="16" y1="3" x2="16" y2="6" />
+    <line x1="13.5" y1="3" x2="18.5" y2="3" />
+    
+    <!-- Side Pusher -->
+    <path d="M21.5 7.5l1.5-1.5a1.4 1.4 0 0 1 2 0l1 1a1.4 1.4 0 0 1 0 2L24.5 10.5" />
+    
+    <!-- Inner Dial -->
+    <circle cx="17" cy="17" r="8.5" />
+    
+    <!-- Outer Rim + Top & Bottom Speed Lines -->
+    <path d="M7.5 10.5h3.2a11 11 0 1 1 0 13H7.5" />
+    
+    <!-- Middle Speed Lines -->
+    <line x1="4" y1="13.5" x2="7.5" y2="13.5" />
+    <line x1="2.5" y1="17" x2="6.5" y2="17" />
+    <line x1="4" y1="20.5" x2="7.5" y2="20.5" />
+    
+    <!-- Dial Tick Marks -->
+    <line x1="17" y1="10.5" x2="17" y2="12" />
+    <line x1="17" y1="22" x2="17" y2="23.5" />
+    <line x1="10.5" y1="17" x2="12" y2="17" />
+    <line x1="22" y1="17" x2="23.5" y2="17" />
+    
+    <!-- Clock Hands -->
+    <polyline points="14.5 14.5 17 17.5 20.5 12.5" />
+  </svg>
+</span>
+
+        <h3>100%</h3>
+        <p>On-time Execution</p>
+    </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="about-cta">
+    <div>
+        <div class="eyebrow">LET'S CREATE SOMETHING REMARKABLE</div>
+
+        <h2>
+            Ready to make your<br>
+            <em>brand stand out?</em>
+        </h2>
+    </div>
+
+    <a href="{% url 'contact' %}" class="btn btn-gold">
+        Start Your Project ↗
+    </a>
+</section>
+
 {% endblock %}
